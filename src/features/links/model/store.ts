@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed } from 'vue'
 
+import { isNonEmptyString } from '@/shared/lib/validation'
 import { useSnapshotSection } from '@/shared/model/app-snapshot/useAppSnapshot'
 
 import type { LinksValue } from './types'
@@ -16,8 +17,8 @@ export const useLinksStore = defineStore('links', () => {
 
   function addLink(url: string, title: string) {
     if (
-      url === ''
-      || title === ''
+      !isNonEmptyString(url)
+      || !isNonEmptyString(title)
       || links.value.items.some(link => link.url === url)
     ) {
       return

@@ -5,6 +5,8 @@ import { defineComponent } from 'vue'
 
 import type { SettingsTab } from '@/features/settings/model/types'
 
+import { BACKUP_VALIDATORS } from '@/app/settings-backup'
+import { backupValidatorsKey } from '@/features/settings/model/backup'
 import { provideSettingsTabs } from '@/features/settings/model/useSettingsTabs'
 
 import { SettingsWrap } from '..'
@@ -31,6 +33,7 @@ function mountWrap() {
     template: '<SettingsWrap />',
   }), {
     global: {
+      provide: { [backupValidatorsKey]: BACKUP_VALIDATORS },
       plugins: [createTestingPinia({ createSpy: vi.fn })],
     },
   })

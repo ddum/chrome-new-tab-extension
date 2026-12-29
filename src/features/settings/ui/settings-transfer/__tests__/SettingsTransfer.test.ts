@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, it, vi } from 'vitest'
 
 import { SettingsTransfer } from '..'
@@ -36,4 +36,18 @@ it('settingsTransfer вызывает импорт и экспорт', async () 
 
   expect(transferMocks.importSettings).toHaveBeenCalledTimes(1)
   expect(transferMocks.exportSettings).toHaveBeenCalledTimes(1)
+})
+
+it('settingsTransfer показывает ошибку импорта и убирает её после повторной попытки', async () => {
+  transferMocks.importSettings.mockRejectedValueOnce(new Error('Некорректный файл настроек'))
+  const wrapper = mount(SettingsTransfer)
+  const importButton = wrapper.get('button')
+
+  await importButton.trigger('click')
+  await flushPromises()
+  expect(wrapper.get('[role="alert"]').text()).toContain('Не удалось импортировать настройки')
+
+  await importButton.trigger('click')
+  await flushPromises()
+  expect(wrapper.find('[role="alert"]').exists()).toBe(false)
 })

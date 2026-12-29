@@ -1,4 +1,5 @@
 import { UNSPLASH_API_ORIGIN } from '@/shared/config/app'
+import { isRecord } from '@/shared/lib/validation'
 
 export interface FetchRandomPhotoOptions {
   accessKey?: string
@@ -10,10 +11,6 @@ interface UnsplashRandomPhoto {
   urls: {
     raw: string
   }
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
 }
 
 function isUnsplashRandomPhoto(value: unknown): value is UnsplashRandomPhoto {

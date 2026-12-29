@@ -2,6 +2,7 @@
 import { Plus } from '@lucide/vue'
 import { ref } from 'vue'
 
+import { isNonEmptyString } from '@/shared/lib/validation'
 import { Button } from '@/shared/ui/button'
 import { Field } from '@/shared/ui/field'
 import { Input } from '@/shared/ui/input'
@@ -14,7 +15,7 @@ const link = ref('')
 const title = ref('')
 
 function submitHandler() {
-  if (link.value !== '' && title.value !== '') {
+  if (isNonEmptyString(link.value) && isNonEmptyString(title.value)) {
     emit('submit', link.value, title.value)
     link.value = ''
     title.value = ''

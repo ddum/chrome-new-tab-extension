@@ -29,6 +29,8 @@ describe('linksStore', () => {
     const linksStore = useLinksStore()
     linksStore.addLink('', 'title')
     linksStore.addLink('url', '')
+    linksStore.addLink('   ', 'title')
+    linksStore.addLink('url', '   ')
     expect(linksStore.items).toEqual([])
   })
 
